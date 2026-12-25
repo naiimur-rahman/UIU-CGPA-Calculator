@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    UIU.uiStyle.init();
     UIU.theme.init();
     UIU.tabs.init();
     UIU.cgpaCalculator.init();

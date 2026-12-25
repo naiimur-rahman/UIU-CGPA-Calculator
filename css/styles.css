@@ -409,31 +409,20 @@ body[data-theme="dark"] .planner-low {
 
 
 
-.theme-toggle {
-    width: 50px;
-    height: 26px;
-    border-radius: 13px;
-    background: var(--theme-toggle-bg);
+.theme-toggle-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background: var(--form-bg);
     cursor: pointer;
-    position: relative;
-    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.theme-toggle::before {
-    content: '';
-    position: absolute;
-    top: 3px; 
-    left: 3px;
-    width: 20px; 
-    height: 20px;
-    border-radius: 50%;
-    background-color: white;
-    transition: transform 0.3s ease;
-    color: var(--theme-toggle-icon);
-    display: grid;
-    place-items: center;
-}
-#theme-toggle-checkbox:checked + .theme-toggle::before {
-    transform: translateX(24px);
+.theme-toggle-btn:hover {
+    border-color: var(--input-border);
 }
 
 .confetti-piece {
@@ -609,4 +598,373 @@ body[data-theme="dark"] .course-badge-retake {
 .tab-content.exiting {
     opacity: 0;
     transform: translateX(-20px);
+}
+
+/* --- UI Style Switcher (Ledger vs Classic) --- */
+.ui-style-switcher {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background-color: var(--form-bg);
+}
+.ui-style-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    line-height: 1.2;
+}
+.ui-style-btn.active {
+    background-color: var(--text-primary);
+    color: var(--card-bg);
+}
+
+.ledger-kicker {
+    display: none;
+}
+
+/* =========================================================
+   ACADEMIC LEDGER THEME (Default: data-ui-style="ledger")
+   ========================================================= */
+body[data-ui-style="ledger"] {
+    --body-bg: #FAF9F6;
+    --body-bg-image: none;
+    --text-primary: #141413;
+    --text-secondary: #5C5A55;
+    --text-tertiary: #4A4843;
+    --card-bg: #FFFFFF;
+    --card-border: #E2DFD7;
+    --card-shadow: 0 1px 3px rgba(20, 20, 19, 0.04);
+    --form-bg: #F6F4EF;
+    --form-border: #E2DFD7;
+    --input-bg: #FFFFFF;
+    --input-border: #C9C4B8;
+    --input-text: #141413;
+    --course-item-bg: #FAF9F6;
+    --placeholder-bg: #F3F1EC;
+    --footer-text: #5C5A55;
+    --theme-toggle-bg: #E2DFD7;
+    --btn-neutral-bg: #EFECE5;
+    --btn-neutral-text: #141413;
+    --btn-neutral-hover: #E5E1D8;
+    --ledger-accent: #D95D24;
+    --ledger-accent-hover: #BF4D19;
+    --ledger-accent-ink: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+}
+
+body[data-ui-style="ledger"][data-theme="dark"] {
+    --body-bg: #111214;
+    --body-bg-image: none;
+    --text-primary: #F2F0EB;
+    --text-secondary: #9C988E;
+    --text-tertiary: #B8B3A8;
+    --card-bg: #181A1D;
+    --card-border: #2B2E33;
+    --card-shadow: none;
+    --form-bg: #141619;
+    --form-border: #2B2E33;
+    --input-bg: #111214;
+    --input-border: #3E4249;
+    --input-text: #F2F0EB;
+    --course-item-bg: #141619;
+    --placeholder-bg: #202327;
+    --footer-text: #9C988E;
+    --theme-toggle-bg: #2B2E33;
+    --btn-neutral-bg: #24272C;
+    --btn-neutral-text: #F2F0EB;
+    --btn-neutral-hover: #2E3238;
+    --ledger-accent: #F07138;
+    --ledger-accent-hover: #F58451;
+    --ledger-accent-ink: #111214;
+}
+
+body[data-ui-style="ledger"] .ui-style-btn.active {
+    background-color: var(--ledger-accent);
+    color: var(--ledger-accent-ink);
+}
+
+body[data-ui-style="ledger"] .card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 12px;
+    max-width: 1100px;
+    padding: 1.25rem;
+}
+@media (min-width: 640px) {
+    body[data-ui-style="ledger"] .card {
+        padding: 1.75rem 2rem;
+    }
+}
+
+body[data-ui-style="ledger"] .classic-only-uiu {
+    display: none;
+}
+body[data-ui-style="ledger"] .ledger-kicker {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ledger-accent);
+    margin-bottom: 0.2rem;
+}
+
+body[data-ui-style="ledger"] .app-masthead {
+    text-align: left;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+body[data-ui-style="ledger"] .app-masthead h1 {
+    font-size: 1.45rem;
+    line-height: 1.2;
+}
+@media (min-width: 640px) {
+    body[data-ui-style="ledger"] .app-masthead h1 {
+        font-size: 1.75rem;
+    }
+}
+body[data-ui-style="ledger"] .app-masthead p:not(.ledger-kicker) {
+    font-size: 0.85rem;
+}
+
+body[data-ui-style="ledger"] .app-tabs {
+    justify-content: flex-start;
+    margin-bottom: 1rem;
+}
+
+body[data-ui-style="ledger"] .app-tabs button {
+    border-radius: 0;
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.75rem;
+}
+
+body[data-ui-style="ledger"] .app-tabs button.border-indigo-500 {
+    border-color: var(--ledger-accent) !important;
+    color: var(--text-primary) !important;
+}
+
+body[data-ui-style="ledger"] .form-section {
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 1rem;
+    margin-bottom: 0.875rem;
+}
+body[data-ui-style="ledger"] .form-section h2 {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+}
+
+body[data-ui-style="ledger"] .form-input,
+body[data-ui-style="ledger"] .form-select {
+    border-radius: 6px;
+    font-size: 0.84rem;
+    padding: 0.45rem 0.65rem;
+}
+body[data-ui-style="ledger"] .form-select {
+    padding-right: 2rem;
+}
+body[data-ui-style="ledger"] .course-inline-select {
+    border-radius: 6px;
+    font-size: 0.82rem;
+    padding: 0.34rem 1.85rem 0.34rem 0.6rem;
+    background-position: right 0.45rem center;
+}
+body[data-ui-style="ledger"] .course-inline-select:hover {
+    border-color: var(--ledger-accent);
+}
+
+body[data-ui-style="ledger"] .form-input:focus,
+body[data-ui-style="ledger"] .form-select:focus,
+body[data-ui-style="ledger"] .course-inline-select:focus,
+body[data-ui-style="ledger"] .course-name-input:focus {
+    border-color: var(--ledger-accent);
+    box-shadow: 0 0 0 2px rgba(217, 93, 36, 0.22);
+}
+
+body[data-ui-style="ledger"] .btn {
+    border-radius: 6px;
+    box-shadow: none;
+    font-size: 0.85rem;
+    padding: 0.55rem 0.9rem;
+}
+body[data-ui-style="ledger"] .btn-main-calc {
+    font-size: 0.95rem;
+    padding: 0.65rem 1rem;
+}
+body[data-ui-style="ledger"] .btn:hover {
+    transform: none;
+    box-shadow: none;
+}
+body[data-ui-style="ledger"] .btn-primary,
+body[data-ui-style="ledger"] .btn-main-calc {
+    background-image: none;
+    background-color: var(--ledger-accent);
+    color: var(--ledger-accent-ink);
+    animation: none;
+}
+body[data-ui-style="ledger"] .btn-primary:hover,
+body[data-ui-style="ledger"] .btn-main-calc:hover {
+    background-color: var(--ledger-accent-hover);
+}
+body[data-ui-style="ledger"] .btn-main-calc::before,
+body[data-ui-style="ledger"] .btn-main-calc::after {
+    display: none;
+}
+
+body[data-ui-style="ledger"] .course-item-container {
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+}
+body[data-ui-style="ledger"] .course-item-container.new-course {
+    border-left: 3px solid var(--ledger-accent);
+}
+body[data-ui-style="ledger"] .course-item-container.retake-course {
+    border-left: 3px solid #6D28D9;
+}
+
+body[data-ui-style="ledger"] .result-good,
+body[data-ui-style="ledger"] .result-mid,
+body[data-ui-style="ledger"] .result-low {
+    padding: 1rem;
+}
+body[data-ui-style="ledger"] #good-standing-title,
+body[data-ui-style="ledger"] #mid-standing-title,
+body[data-ui-style="ledger"] #low-cgpa-title {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+}
+body[data-ui-style="ledger"] #cgpa-good,
+body[data-ui-style="ledger"] #tgpa-good,
+body[data-ui-style="ledger"] #cgpa-mid,
+body[data-ui-style="ledger"] #tgpa-mid,
+body[data-ui-style="ledger"] #cgpa-low,
+body[data-ui-style="ledger"] #tgpa-low {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 2.15rem;
+    line-height: 1.1;
+}
+body[data-ui-style="ledger"] #future-cgpa-good,
+body[data-ui-style="ledger"] #future-cgpa-mid,
+body[data-ui-style="ledger"] #future-cgpa-low,
+body[data-ui-style="ledger"] #required-gpa-good,
+body[data-ui-style="ledger"] #required-gpa-mid,
+body[data-ui-style="ledger"] #required-gpa {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.15rem;
+}
+
+@media (min-width: 900px) {
+    body[data-ui-style="ledger"] .ledger-workbench {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+        gap: 20px;
+        align-items: start;
+    }
+    body[data-ui-style="ledger"] .ledger-left,
+    body[data-ui-style="ledger"] .ledger-right {
+        min-width: 0;
+    }
+    body[data-ui-style="ledger"] .ledger-right #result-section {
+        margin-top: 0;
+    }
+}
+
+/* --- Grading Policy Table (Theme-aware) --- */
+.policy-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--card-bg);
+}
+.policy-table thead {
+    background-color: var(--placeholder-bg);
+    border-bottom: 1px solid var(--card-border);
+}
+.policy-table th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+.policy-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+}
+.policy-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.policy-table tbody tr:hover {
+    background-color: var(--placeholder-bg);
+}
+.policy-table td:first-child {
+    font-weight: 700;
+}
+body[data-ui-style="ledger"] .policy-table td:nth-child(2),
+body[data-ui-style="ledger"] .policy-table td:nth-child(3) {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 639px) {
+    .policy-table th,
+    .policy-table td {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.82rem;
+    }
+}
+
+/* --- Theme-aware App Tabs (Single Row on Mobile) --- */
+.app-tabs {
+    border-bottom: 1px solid var(--card-border);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.app-tabs::-webkit-scrollbar {
+    display: none;
+}
+.app-tabs button {
+    color: var(--text-secondary) !important;
+    flex-shrink: 0;
+}
+.app-tabs button:hover {
+    color: var(--text-primary) !important;
+}
+.app-tabs button.border-indigo-500 {
+    color: #4f46e5 !important;
+    border-bottom-color: #4f46e5 !important;
+}
+body[data-theme="dark"] .app-tabs button.border-indigo-500 {
+    color: #818cf8 !important;
+    border-bottom-color: #818cf8 !important;
+}
+body[data-ui-style="ledger"] .app-tabs button.border-indigo-500 {
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--ledger-accent) !important;
+}
+@media (max-width: 420px) {
+    .app-tabs button {
+        font-size: 0.7rem;
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+    }
 }

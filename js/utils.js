@@ -44,28 +44,58 @@ UIU.theme = {
     init() {
         const { getEl } = UIU.utils;
         const body = document.body;
-        const themeToggle = getEl('theme-toggle-checkbox');
+        const themeToggleBtn = getEl('theme-toggle-btn');
         const themeIcon = getEl('theme-icon');
 
         const updateTheme = (isDark) => {
             body.setAttribute('data-theme', isDark ? 'dark' : 'light');
-            if (themeToggle) themeToggle.checked = isDark;
+            if (themeToggleBtn) themeToggleBtn.setAttribute('aria-pressed', String(isDark));
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
             const iconHtml = isDark
-                ? '<i data-lucide="moon" class="w-5 h-5 text-blue-300"></i>'
-                : '<i data-lucide="sun" class="w-5 h-5 text-yellow-500"></i>';
+                ? '<i data-lucide="moon" class="w-4 h-4 text-blue-400"></i>'
+                : '<i data-lucide="sun" class="w-4 h-4 text-amber-500"></i>';
             if (themeIcon) themeIcon.innerHTML = iconHtml;
             if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
                 lucide.createIcons();
             }
         };
 
-        if (themeToggle) {
-            themeToggle.addEventListener('change', () => updateTheme(themeToggle.checked));
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                const currentlyDark = body.getAttribute('data-theme') === 'dark';
+                updateTheme(!currentlyDark);
+            });
         }
 
         const savedTheme = localStorage.getItem('theme');
         updateTheme(savedTheme === 'dark');
+    }
+};
+
+UIU.uiStyle = {
+    init() {
+        const body = document.body;
+        const switcher = document.getElementById('ui-style-switcher');
+        if (!switcher) return;
+
+        const applyStyle = (style) => {
+            const nextStyle = style === 'classic' ? 'classic' : 'ledger';
+            body.setAttribute('data-ui-style', nextStyle);
+            localStorage.setItem('uiStyle', nextStyle);
+            switcher.querySelectorAll('.ui-style-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.style === nextStyle);
+            });
+        };
+
+        switcher.addEventListener('click', (e) => {
+            const btn = e.target.closest('.ui-style-btn');
+            if (btn && btn.dataset.style) {
+                applyStyle(btn.dataset.style);
+            }
+        });
+
+        const savedStyle = localStorage.getItem('uiStyle') || 'ledger';
+        applyStyle(savedStyle);
     }
 };
 
